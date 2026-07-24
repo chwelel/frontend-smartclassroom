@@ -1,0 +1,126 @@
+/* ========================= */
+/*       CARD WRAPPER        */
+/* ========================= */
+
+.hasil-polling-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 8px;
+  width: 100%; /* ✅ PERBAIKAN */
+  height: 100%; /* ✅ TAMBAHKAN */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* ✅ TAMBAHKAN */
+  min-height: 0; /* ✅ TAMBAHKAN */
+}
+
+/* ========================= */
+/*        HEADER AREA        */
+/* ========================= */
+
+.hasil-polling-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.hasil-polling-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+/* Toggle Button (Top-right icon) */
+.toggle-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.toggle-button:hover {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+/* ========================= */
+/*      TABLE CONTAINER      */
+/* ========================= */
+
+.polling-table-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1; /* ✅ TAMBAHKAN */
+  min-height: 0; /* ✅ TAMBAHKAN */
+}
+
+/* Table layout */
+.polling-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+/* Table header */
+.polling-table thead {
+  background: #f9fafb;
+}
+
+.polling-table th {
+  padding: 5px 6px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* Table body */
+.polling-table td {
+  padding: 4px 6px;
+  color: #1f2937;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Remove last row border */
+.polling-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover effect */
+.polling-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ========================= */
+/*        BADGE STYLE        */
+/* ========================= */
+
+.jawaban-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Correct answer */
+.jawaban-badge.benar {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Wrong answer */
+.jawaban-badge.salah {
+  background: #fee2e2;
+  color: #991b1b;
+}

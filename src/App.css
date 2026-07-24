@@ -1,0 +1,9 @@
+.App {
+  margin: 0;
+  padding: 0;
+  padding-top: 56px;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f3f4f6;
+}

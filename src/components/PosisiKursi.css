@@ -1,0 +1,333 @@
+.posisi-kursi-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.posisi-kursi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.posisi-kursi-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e40af;
+  margin: 0;
+}
+
+.eye-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.eye-button:hover {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.kursi-content {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4px;
+}
+
+.kursi-display-box {
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+}
+
+.kursi-count {
+  font-size: 10px;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+/* ====================================================== */
+/*         SIDEBAR COMPACT - Lebih Kecil                  */
+/* ====================================================== */
+
+.posisi-kursi-card.compact {
+  padding: 6px 8px;
+  height: auto;
+  min-height: auto;
+}
+
+.posisi-kursi-card.compact .posisi-kursi-title {
+  font-size: 12px;
+  color: #1e40af;
+  margin-bottom: 4px;
+}
+
+.posisi-kursi-card.compact .kursi-content {
+  flex: none;
+  padding: 0;
+}
+
+.posisi-kursi-card.compact .kursi-display-box {
+  padding: 8px;
+  min-height: 36px;
+  border-radius: 6px;
+}
+
+.posisi-kursi-card.compact .kursi-count {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ====================================================== */
+/*              MODE DENAH - Visual Grid                  */
+/* ====================================================== */
+
+.posisi-kursi-card.denah .posisi-kursi-title {
+  color: #1f2937;
+}
+
+.posisi-kursi-card.denah .posisi-kursi-header {
+  margin-bottom: 6px;
+}
+
+.posisi-kursi-card.denah {
+  height: 100%; /* ✅ PASTIKAN ADA */
+  overflow: hidden; /* ✅ PASTIKAN ADA */
+  min-height: 0; /* ✅ TAMBAHKAN */
+}
+
+.posisi-kursi-card.denah .kursi-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+}
+
+/* Scale khusus untuk layout dengan banyak kursi (702) */
+.posisi-kursi-card.denah .kursi-grid {
+  width: 100%;
+}
+
+.kursi-count-display {
+  width: 100%;
+  text-align: center;
+  padding: 6px;
+  background: #f3f4f6;
+  border-radius: 6px;
+}
+
+.kursi-count-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* Grid Container */
+.kursi-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 2px;
+  align-items: center;
+}
+
+.kursi-row {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+/* Individual Seat/Bangku */
+.kursi-seat {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.kursi-seat:hover {
+  transform: scale(1.1);
+}
+
+/* Empty space (null in layout array) */
+.kursi-empty-space {
+  width: 24px;
+  height: 24px;
+  visibility: hidden;
+}
+
+.seat-number {
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  z-index: 1;
+}
+
+.seat-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* Bangku Terisi - Biru */
+.kursi-seat.occupied {
+  background: #dbeafe;
+  border: 2px solid #3b82f6;
+}
+
+.kursi-seat.occupied .seat-number {
+  color: #1e40af;
+}
+
+.kursi-seat.occupied .seat-dot {
+  background: #3b82f6;
+  animation: pulse-blue 2s infinite;
+}
+
+/* Bangku Kosong - Abu-abu */
+.kursi-seat.empty {
+  background: #f3f4f6;
+  border: 2px solid #d1d5db;
+}
+
+.kursi-seat.empty .seat-number {
+  color: #6b7280;
+}
+
+.kursi-seat.empty .seat-dot {
+  background: #9ca3af;
+}
+
+/* Animasi Pulse untuk Bangku Terisi */
+@keyframes pulse-blue {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+}
+
+/* Legend */
+.kursi-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 4px 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.legend-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.legend-dot.occupied {
+  background: #3b82f6;
+}
+
+.legend-dot.empty {
+  background: #9ca3af;
+}
+
+.legend-item span {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* ====================================================== */
+/*         X-SHAPE LAYOUT (Kelas 703)                    */
+/* ====================================================== */
+
+.posisi-kursi-card.layout-x-shape .kursi-grid {
+  gap: 6px;
+  padding: 8px;
+}
+
+.posisi-kursi-card.layout-x-shape .kursi-row {
+  gap: 6px;
+}
+
+.posisi-kursi-card.layout-x-shape .kursi-seat {
+  width: 22px;
+  height: 22px;
+}
+
+/* Stats - Mode Kolaborasi dengan Count */
+.kursi-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0 4px 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.kursi-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.kursi-stat-count {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 14px;
+}

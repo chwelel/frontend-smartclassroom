@@ -1,0 +1,51 @@
+.statistik-pengenalan-card {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%; /* ✅ PENTING */
+  overflow: hidden; /* ✅ PENTING */
+  min-height: 0; /* ✅ TAMBAHKAN JIKA BELUM ADA */
+}
+
+.statistik-pengenalan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.statistik-pengenalan-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.toggle-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.toggle-button:hover {
+  color: #1f2937;
+}
+
+.chart-container {
+  width: 100%;
+  position: relative;
+  flex: 1;
+  min-height: 0; /* ✅ PENTING */
+  overflow: hidden; /* ✅ TAMBAHKAN JIKA BELUM ADA */
+}
